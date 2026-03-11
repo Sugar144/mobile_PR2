@@ -31,9 +31,6 @@ class SeminarsFragment : Fragment() {
 
         arguments?.let {
 
-            binding.newSeminar.setOnClickListener {
-
-            }
         }
 
 
@@ -73,7 +70,9 @@ class SeminarsFragment : Fragment() {
 
        recyclerView.adapter = seminarsAdapter
 
-
+        binding.newSeminar.setOnClickListener {
+            Toast.makeText(requireContext(), R.string.new_seminar_pressed, Toast.LENGTH_SHORT).show()
+        }
 
         seminarsViewModel.itemsLiveData?.observe(  (activity as MainActivity?)!!, {
             it?.let {

@@ -66,29 +66,77 @@ class QuizFragment : Fragment() {
 
     public fun LoadValuesCurrentQuestion()
     {
+        val item: Item = dataSource.getItemPos(current_question)
 
+        question?.text = item.question
+        answer1?.text = item.answer1
+        answer2?.text = item.answer2
+        answer3?.text = item.answer3
+        answer4?.text = item.answer4
 
+        answer1?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+        answer2?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+        answer3?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+        answer4?.setBackgroundColor(Color.parseColor("#EEEEEE"))
 
+        if (answers!![current_question] != -1) {
+            when (answers!![current_question]) {
+                1 -> answer1?.setBackgroundColor(Color.GREEN)
+                2 -> answer2?.setBackgroundColor(Color.GREEN)
+                3 -> answer3?.setBackgroundColor(Color.GREEN)
+                4 -> answer4?.setBackgroundColor(Color.GREEN)
+            }
+        }
     }
 
     fun ClickAnswerLogic(pos:Int)
     {
+        if (pos != answers!![current_question]) {
+            when (answers!![current_question]) {
+                1 -> answer1?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+                2 -> answer2?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+                3 -> answer3?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+                4 -> answer4?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+            }
+        }
 
+        answers!![current_question] = pos
 
-
-
+        when (pos) {
+            1 -> answer1?.setBackgroundColor(Color.GREEN)
+            2 -> answer2?.setBackgroundColor(Color.GREEN)
+            3 -> answer3?.setBackgroundColor(Color.GREEN)
+            4 -> answer4?.setBackgroundColor(Color.GREEN)
+        }
     }
 
     public fun ButtonsViewLogic()
     {
+        prevButton?.visibility = View.INVISIBLE
+        nextButton?.visibility = View.INVISIBLE
+        finishButton?.visibility = View.INVISIBLE
+        link?.visibility = View.INVISIBLE
 
+        if (current_question > 0) {
+            prevButton?.visibility = View.VISIBLE
+        }
 
+        if (current_question < dataSource.getCountItems() - 1) {
+            nextButton?.visibility = View.VISIBLE
+        } else {
+            finishButton?.visibility = View.VISIBLE
+        }
 
+        val item: Item = dataSource.getItemPos(current_question)
+        if (item.link != null && item.link != "") {
+            link?.visibility = View.VISIBLE
+        }
     }
 
     public fun Finish()
     {
-
+        val correct: Int = dataSource.getCorrects(answers!!)
+        (activity as MainActivity?)!!.returnFromQuiz(false, correct, dataSource.getCountItems())
     }
 
 
@@ -109,11 +157,60 @@ class QuizFragment : Fragment() {
 
         //BEGIN-CODE-UOC
 
+        question = fragmentView!!.findViewById(R.id.item_text_title)
+        answer1 = fragmentView!!.findViewById(R.id.answer1)
+        answer2 = fragmentView!!.findViewById(R.id.answer2)
+        answer3 = fragmentView!!.findViewById(R.id.answer3)
+        answer4 = fragmentView!!.findViewById(R.id.answer4)
+        link = fragmentView!!.findViewById(R.id.link)
+        nextButton = fragmentView!!.findViewById(R.id.next)
+        prevButton = fragmentView!!.findViewById(R.id.prev)
+        finishButton = fragmentView!!.findViewById(R.id.finish)
 
+        dataSource.selectItemsSeminary(item!!.id)
 
+        answers = Array(dataSource.getCountItems()) { -1 }
 
+        answer1?.setOnClickListener {
+            ClickAnswerLogic(1)
+        }
 
+        answer2?.setOnClickListener {
+            ClickAnswerLogic(2)
+        }
 
+        answer3?.setOnClickListener {
+            ClickAnswerLogic(3)
+        }
+
+        answer4?.setOnClickListener {
+            ClickAnswerLogic(4)
+        }
+
+        link?.setOnClickListener {
+            val currentItem: Item = dataSource.getItemPos(current_question)
+            (activity as MainActivity?)!!.OpenLink(currentItem.link!!)
+        }
+
+        nextButton?.setOnClickListener {
+            if (current_question < dataSource.getCountItems() - 1) {
+                current_question++
+                ButtonsViewLogic()
+                LoadValuesCurrentQuestion()
+            }
+        }
+
+        prevButton?.setOnClickListener {
+            if (current_question > 0) {
+                current_question--
+                ButtonsViewLogic()
+                LoadValuesCurrentQuestion()
+            }
+        }
+
+        finishButton?.setOnClickListener {
+            Finish()
+        }
 
         //END-CODE-UOC
 

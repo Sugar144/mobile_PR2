@@ -99,13 +99,22 @@ class MainActivity : AppCompatActivity(), LoginFragment.OnFragmentLoginInteracti
 
     fun returnFromQuiz(wow:Boolean,correct:Int,count:Int)
     {
+        supportFragmentManager.popBackStack()
 
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(R.string.result_title)
+        builder.setMessage(getString(R.string.result_message, correct, count))
+        builder.setPositiveButton(R.string.ok_text) { dialog, _ ->
+            dialog.dismiss()
+        }
+        builder.show()
     }
 
     fun OpenLink(link:String)
     {
-
-        
+        val intent = Intent(this, LinkActivity::class.java)
+        intent.putExtra("link", link)
+        startActivity(intent)
     }
 
     fun openQuiz(d: Seminary)

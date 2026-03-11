@@ -23,7 +23,12 @@ class DataSourceHardcode:DataSource {
     override fun login(username: String, password: String): Result<User>?  {
         //BEGIN-CODE-UOC-1.3
         return try {
-            super.login(username, password)
+            val user = if (username == "user1@uoc.com") {
+                User(1, "Jane Doe")
+            } else {
+                User(2, "John Doe")
+            }
+            Result.Success(user)
         //END-CODE-UOC-1.3
         } catch (e: Throwable) {
             Result.Error(IOException("Error logging in", e))

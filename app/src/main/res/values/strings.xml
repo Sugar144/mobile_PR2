@@ -14,4 +14,12 @@
     <string name="intro">Introduction to mobile devices</string>
     <string name="hands">2 hands handle a mobile</string>
     <string name="new_seminar">NEW SEMINAR</string>
+    <string name="new_seminar_pressed">The \'new seminar\' button has been pressed.</string>
+    <string name="help_text">HELP</string>
+    <string name="prev_text">PREV</string>
+    <string name="next_text">NEXT</string>
+    <string name="finish_text">Finish</string>
+    <string name="result_title">Result</string>
+    <string name="result_message">Correct: %1$d / Total: %2$d</string>
+    <string name="ok_text">OK</string>
 </resources>
