@@ -18,6 +18,7 @@ import com.uoc.pr1.R
 import com.uoc.pr1.data.DataSource
 import com.uoc.pr1.data.model.Item
 import com.uoc.pr1.data.model.Seminary
+import androidx.core.graphics.toColorInt
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -59,9 +60,6 @@ class QuizFragment : Fragment() {
             param1 = it.getString(ARG_PARAM1)
             param2 = it.getString(ARG_PARAM2)
         }
-
-
-
     }
 
     public fun LoadValuesCurrentQuestion()
@@ -74,10 +72,10 @@ class QuizFragment : Fragment() {
         answer3?.text = item.answer3
         answer4?.text = item.answer4
 
-        answer1?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-        answer2?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-        answer3?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-        answer4?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+        answer1?.setBackgroundColor("#EEEEEE".toColorInt())
+        answer2?.setBackgroundColor("#EEEEEE".toColorInt())
+        answer3?.setBackgroundColor("#EEEEEE".toColorInt())
+        answer4?.setBackgroundColor("#EEEEEE".toColorInt())
 
         if (answers!![current_question] != -1) {
             when (answers!![current_question]) {
@@ -93,10 +91,10 @@ class QuizFragment : Fragment() {
     {
         if (pos != answers!![current_question]) {
             when (answers!![current_question]) {
-                1 -> answer1?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-                2 -> answer2?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-                3 -> answer3?.setBackgroundColor(Color.parseColor("#EEEEEE"))
-                4 -> answer4?.setBackgroundColor(Color.parseColor("#EEEEEE"))
+                1 -> answer1?.setBackgroundColor("#EEEEEE".toColorInt())
+                2 -> answer2?.setBackgroundColor("#EEEEEE".toColorInt())
+                3 -> answer3?.setBackgroundColor("#EEEEEE".toColorInt())
+                4 -> answer4?.setBackgroundColor("#EEEEEE".toColorInt())
             }
         }
 
@@ -145,7 +143,7 @@ class QuizFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         // Inflate the layout for this fragment
         var v:View = inflater.inflate(R.layout.fragment_quiz, container, false)
         fragmentView = v
@@ -187,6 +185,7 @@ class QuizFragment : Fragment() {
             ClickAnswerLogic(4)
         }
 
+        link?.setBackgroundColor(Color.GREEN)
         link?.setOnClickListener {
             val currentItem: Item = dataSource.getItemPos(current_question)
             (activity as MainActivity?)!!.OpenLink(currentItem.link!!)

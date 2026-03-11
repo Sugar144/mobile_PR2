@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 import com.uoc.pr1.MainActivity
+import com.uoc.pr1.R
 import com.uoc.pr1.data.model.Seminary
 import com.uoc.pr1.databinding.FragmentListSeminarsBinding
 

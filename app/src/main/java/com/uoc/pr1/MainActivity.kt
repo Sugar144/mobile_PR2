@@ -91,7 +91,7 @@ class MainActivity : AppCompatActivity(), LoginFragment.OnFragmentLoginInteracti
         }
 
 
-        super.onBackPressed()
+        super.onBackPressedDispatcher
     }
 
 
@@ -99,15 +99,16 @@ class MainActivity : AppCompatActivity(), LoginFragment.OnFragmentLoginInteracti
 
     fun returnFromQuiz(wow:Boolean,correct:Int,count:Int)
     {
-        supportFragmentManager.popBackStack()
 
         val builder = AlertDialog.Builder(this)
         builder.setTitle(R.string.result_title)
         builder.setMessage(getString(R.string.result_message, correct, count))
         builder.setPositiveButton(R.string.ok_text) { dialog, _ ->
             dialog.dismiss()
+            supportFragmentManager.popBackStack()
         }
         builder.show()
+
     }
 
     fun OpenLink(link:String)
